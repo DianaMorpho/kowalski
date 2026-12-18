@@ -1,0 +1,1 @@
+{"type":"result","subtype":"error","is_error":true,"result":"Model not available for this account","session_id":"00000000-0000-4000-8000-000000000004","usage":{"inputTokens":800,"outputTokens":0,"cacheReadTokens":300,"cacheWriteTokens":0}}

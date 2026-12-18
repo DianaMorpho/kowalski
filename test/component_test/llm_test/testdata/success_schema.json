@@ -1,0 +1,14 @@
+{
+ "type": "result",
+ "subtype": "success",
+ "is_error": false,
+ "api_error_status": null,
+ "stop_reason": "tool_use",
+ "terminal_reason": "completed",
+ "num_turns": 2,
+ "result": "{\"word\":\"hello\",\"n\":3}",
+ "structured_output": {
+  "word": "hello",
+  "n": 3
+ }
+}

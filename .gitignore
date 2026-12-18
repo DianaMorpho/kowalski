@@ -1,0 +1,18 @@
+# kow binaries built by make build, make build-linux or go build in the repository root
+/kow
+/kow-linux-amd64
+
+# Kowalski home files, when KOWALSKI_HOME points into the checkout
+*.db
+*.db-*
+*.db.migrating
+.dashboard-*
+inbox/
+run.log
+
+# dashboard sources build into internal/dashboard/ui/dist, which stays tracked so go build needs no Node.js
+web/node_modules/
+*.tsbuildinfo
+
+.DS_Store
+coverage.out

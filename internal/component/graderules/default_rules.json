@@ -1,0 +1,42 @@
+[
+  {
+    "name": "bot-only-mention",
+    "needs": "info",
+    "when": { "mentionsOnlyBots": true }
+  },
+  {
+    "name": "agent-collaboration",
+    "needs": "info",
+    "when": { "agentCollaboration": true, "raisedHand": false }
+  },
+  {
+    "name": "declared-decide",
+    "needs": "decide",
+    "when": { "needs": ["decide"] }
+  },
+  {
+    "name": "declared-review",
+    "needs": "review",
+    "when": { "needs": ["review"] }
+  },
+  {
+    "name": "declared-operate",
+    "needs": "operate",
+    "when": { "needs": ["operate"] }
+  },
+  {
+    "name": "declared-track",
+    "needs": "track",
+    "when": { "needs": ["track"] }
+  },
+  {
+    "name": "declared-info",
+    "needs": "info",
+    "when": { "needs": ["info"] }
+  },
+  {
+    "name": "progress",
+    "needs": "info",
+    "when": { "responseKinds": ["progress", "auxiliary"], "mentionsUser": false }
+  }
+]

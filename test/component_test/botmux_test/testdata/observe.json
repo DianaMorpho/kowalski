@@ -1,0 +1,252 @@
+{
+ "schemaVersion": 1,
+ "observedAt": 1700000100000,
+ "daemons": [
+  {
+   "larkAppId": "cli_a",
+   "probe": {
+    "status": "ok"
+   },
+   "sessions": [
+    {
+     "identity": {
+      "sessionId": "sess-1",
+      "larkAppId": "cli_a",
+      "chatId": "oc_chat1",
+      "chatType": "group",
+      "threadId": "omt_thread1",
+      "botName": "bot-a",
+      "feishuChatLink": "https://example.com/chat/1",
+      "feishuThreadLink": "https://example.com/thread/1"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000001,
+     "workingDirectory": "/work/1",
+     "task": {
+      "kind": "needs_you",
+      "reason": "attention",
+      "detail": "please check",
+      "at": 1700000050000
+     }
+    },
+    {
+     "identity": {
+      "sessionId": "sess-2",
+      "larkAppId": "cli_a",
+      "chatId": "oc_chat2",
+      "chatType": "group",
+      "threadId": "omt_thread2",
+      "botName": "bot-a",
+      "feishuChatLink": "https://example.com/chat/2",
+      "feishuThreadLink": "https://example.com/thread/2"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000002,
+     "workingDirectory": "/work/2",
+     "task": {
+      "kind": "delivered",
+      "summary": "done",
+      "at": 1700000060000
+     }
+    },
+    {
+     "identity": {
+      "sessionId": "sess-3",
+      "larkAppId": "cli_a",
+      "chatId": "oc_chat3",
+      "chatType": "group",
+      "threadId": "",
+      "botName": "bot-a",
+      "feishuChatLink": "https://example.com/chat/3"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000003,
+     "workingDirectory": "/work/3",
+     "task": {
+      "kind": "working",
+      "busySinceAt": 1700000070000
+     }
+    },
+    {
+     "identity": {
+      "sessionId": "sess-4",
+      "larkAppId": "cli_a",
+      "chatId": "oc_chat4",
+      "chatType": "group",
+      "threadId": "omt_thread4",
+      "botName": "bot-a",
+      "feishuChatLink": "https://example.com/chat/4",
+      "feishuThreadLink": "https://example.com/thread/4"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000004,
+     "workingDirectory": "/work/4",
+     "task": {
+      "kind": "idle"
+     }
+    },
+    {
+     "identity": {
+      "sessionId": "sess-5",
+      "larkAppId": "cli_a",
+      "chatId": "oc_chat5",
+      "chatType": "group",
+      "threadId": "omt_thread5",
+      "botName": "bot-a",
+      "feishuChatLink": "https://example.com/chat/5",
+      "feishuThreadLink": "https://example.com/thread/5"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "closed",
+     "closed": true,
+     "lastActivityAt": 1700000000005,
+     "workingDirectory": "/work/5",
+     "task": {
+      "kind": "closed",
+      "at": 1700000080000
+     }
+    },
+    {
+     "identity": {
+      "sessionId": "sess-6",
+      "larkAppId": "cli_a",
+      "chatId": "oc_chat6",
+      "chatType": "group",
+      "threadId": "omt_thread6",
+      "rootMessageId": "om_root6",
+      "botName": "bot-a",
+      "feishuChatLink": "https://example.com/chat/6",
+      "feishuThreadLink": "https://example.com/thread/6"
+     },
+     "cli": {
+      "id": "codex"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000006,
+     "workingDirectory": "/work/6",
+     "task": {
+      "kind": "idle"
+     },
+     "raw": {
+      "title": "看下 codex 会话",
+      "status": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "larkAppId": "cli_b",
+   "probe": {
+    "status": "unreachable"
+   },
+   "sessions": [
+    {
+     "identity": {
+      "sessionId": "sess-7",
+      "larkAppId": "cli_b",
+      "chatId": "oc_chat7",
+      "chatType": "group",
+      "threadId": "omt_thread7",
+      "botName": "bot-b",
+      "feishuChatLink": "https://example.com/chat/7",
+      "feishuThreadLink": "https://example.com/thread/7"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000007,
+     "workingDirectory": "/work/7",
+     "task": {
+      "kind": "idle"
+     }
+    }
+   ]
+  },
+  {
+   "larkAppId": "cli_c",
+   "probe": {
+    "status": "ok"
+   },
+   "sessions": []
+  },
+  {
+   "larkAppId": "cli_d",
+   "probe": {
+    "status": "ok"
+   },
+   "sessions": [
+    {
+     "identity": {
+      "sessionId": "sess-8",
+      "larkAppId": "cli_d",
+      "chatId": "oc_chat8",
+      "chatType": "group",
+      "threadId": "omt_thread8",
+      "botName": "bot-d",
+      "feishuChatLink": "https://example.com/chat/8",
+      "feishuThreadLink": "https://example.com/thread/8"
+     },
+     "cli": {
+      "id": "claude-code"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000008,
+     "workingDirectory": "/work/8",
+     "task": {
+      "kind": "working"
+     }
+    },
+    {
+     "identity": {
+      "sessionId": "sess-9",
+      "larkAppId": "cli_d",
+      "chatId": "headless_hl_9",
+      "chatType": "group",
+      "rootMessageId": "headless_hl_9",
+      "botName": "bot-d",
+      "feishuChatLink": ""
+     },
+     "cli": {
+      "id": "codex"
+     },
+     "liveness": "alive",
+     "closed": false,
+     "lastActivityAt": 1700000000009,
+     "workingDirectory": "/work/9",
+     "task": {
+      "kind": "idle"
+     },
+     "raw": {
+      "title": "headless run",
+      "headless": {
+       "id": "hl_9",
+       "source": "cli"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

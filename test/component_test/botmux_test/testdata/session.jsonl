@@ -1,0 +1,9 @@
+{"type":"ai-title","aiTitle":"Old title","sessionId":"s1"}
+{"type":"user","uuid":"u1","timestamp":"2026-01-02T03:04:05.000Z","origin":{"kind":"human"},"message":{"role":"user","content":"<user_message>\n  hello there \n</user_message>\n<sender type=\"user\" open_id=\"ou_user1\" name=\"Fake Name\" email=\"fake@example.com\" />"}}
+not json at all
+{"type":"user","uuid":"u2","timestamp":"2026-01-02T03:05:00.000Z","origin":{"kind":"human"},"message":{"role":"user","content":"plain text without tags"}}
+{"type":"user","uuid":"u3","timestamp":"2026-01-02T03:06:00.000Z","origin":{"kind":"task-notification"},"message":{"role":"user","content":"<user_message>not human</user_message>"}}
+{"type":"user","uuid":"u4","timestamp":"2026-01-02T03:07:00.000Z","message":{"role":"user","content":[{"type":"tool_result","tool_use_id":"t1","content":"ok"}]}}
+{"type":"user","uuid":"u5","timestamp":"2026-01-02T03:08:00.000Z","origin":{"kind":"human"},"message":{"role":"user","content":[{"type":"text","text":"array content"}]}}
+{"type":"attachment","uuid":"a1"}
+{"type":"ai-title","aiTitle":"New title","sessionId":"s1"}

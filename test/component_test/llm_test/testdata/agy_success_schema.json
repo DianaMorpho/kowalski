@@ -1,0 +1,9 @@
+{
+  "conversation_id": "conv-1",
+  "status": "SUCCESS",
+  "response": "{\"word\":\"hello\",\"n\":3}\n",
+  "structured_output": {
+    "word": "hello",
+    "n": 3
+  }
+}

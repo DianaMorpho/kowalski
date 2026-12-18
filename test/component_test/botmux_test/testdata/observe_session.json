@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "observedAt": 1700000100000,
+ "probe": {
+  "status": "ok",
+  "source": "daemon-ipc",
+  "larkAppId": "cli_a"
+ },
+ "identity": {
+  "sessionId": "sess-1",
+  "larkAppId": "cli_a",
+  "chatId": "oc_chat1",
+  "chatType": "group",
+  "botName": "bot-a"
+ },
+ "cli": {
+  "id": "claude-code"
+ },
+ "liveness": "alive",
+ "turn": "working",
+ "closed": false,
+ "lastActivityAt": 1700000000001,
+ "context": {
+  "usedTokens": 64000,
+  "windowTokens": null,
+  "compactions": null,
+  "measuredAt": 1700000000001,
+  "source": "claude-transcript"
+ },
+ "raw": {
+  "sessionId": "sess-1",
+  "spawnedAt": 1699990000000,
+  "lastActivityAt": 1700000000001,
+  "tokenUsage": {
+   "in": 642649,
+   "out": 1519,
+   "inputTokens": 16,
+   "outputTokens": 1519,
+   "cacheReadTokens": 579902,
+   "cacheCreateTokens": 62731,
+   "model": "claude-opus-5-5",
+   "turns": 8
+  }
+ }
+}

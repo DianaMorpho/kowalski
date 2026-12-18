@@ -1,0 +1,1 @@
+{"type":"result","subtype":"success","is_error":false,"duration_ms":5728,"duration_api_ms":5728,"result":"{\"word\":\"hello\",\"n\":3}","session_id":"00000000-0000-4000-8000-000000000001","request_id":"00000000-0000-4000-8000-000000000002","usage":{"inputTokens":12383,"outputTokens":59,"cacheReadTokens":6643,"cacheWriteTokens":100,"reasoningTokens":51}}

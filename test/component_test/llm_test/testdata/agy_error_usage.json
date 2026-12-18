@@ -1,0 +1,1 @@
+{"conversation_id":"conv-3","status":"ERROR","error":"quota exceeded","usage":{"input_tokens":1200,"output_tokens":0,"thinking_tokens":0,"cache_read_tokens":200,"total_tokens":1200}}
