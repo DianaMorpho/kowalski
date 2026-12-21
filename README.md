@@ -217,7 +217,18 @@ make vet
 make lint-leaks   # fail on ids, emails, home paths and private patterns in tracked files
 ```
 
-`npm run dev` in `web/` serves the dashboard with hot reload and sends `/api` to the `kow run` at `KOW_DASHBOARD_URL`. How the code is laid out: [docs/architecture.md](docs/architecture.md).
+`npm run dev` in `web/` serves the dashboard with hot reload and sends `/api` to the `kow run` at `KOW_DASHBOARD_URL`.
+
+## Docs
+
+- [AGENTS.md](AGENTS.md) — project memory, engineering rules, and technical pitfalls for AI agents
+- [docs/whitepaper.md](docs/whitepaper.md) — living product and domain whitepaper
+- [docs/architecture.md](docs/architecture.md) — code layout, round mechanics, and storage
+- [docs/roadmap.md](docs/roadmap.md) — shipped baseline, known issues, and Stage 5 backlog
+- [docs/quickstart.md](docs/quickstart.md) — installation and setup guide
+- [docs/kowalski-bot-role.md](docs/kowalski-bot-role.md) — deputy bot role contract
+- [docs/obsidian-setup.md](docs/obsidian-setup.md) — Obsidian vault configuration
+- [docs/migration.md](docs/migration.md) — migrating an older home or publishing cleanly
 
 ## License
 
