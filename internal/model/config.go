@@ -101,6 +101,9 @@ type Config struct {
 	// WorklogSyncCmd is the command that records the worklog outside Kowalski, such as in an issue tracker, run without
 	// a shell; empty syncs nothing.
 	WorklogSyncCmd string
+	// BackendSwitchCmd is the command that reports and switches Kowalski's LLM backend profiles from the dashboard, run
+	// without a shell; empty hides the backend switcher.
+	BackendSwitchCmd string
 }
 
 // LLMCLIBinary is the command that runs the LLM CLI, which is its name except for Cursor's.
@@ -143,6 +146,7 @@ func (c *Config) Over(lower *Config) *Config {
 		NodeListen:             cmp.Or(c.NodeListen, lower.NodeListen),
 		WorklogSourceCmd:       cmp.Or(c.WorklogSourceCmd, lower.WorklogSourceCmd),
 		WorklogSyncCmd:         cmp.Or(c.WorklogSyncCmd, lower.WorklogSyncCmd),
+		BackendSwitchCmd:       cmp.Or(c.BackendSwitchCmd, lower.BackendSwitchCmd),
 	}
 }
 

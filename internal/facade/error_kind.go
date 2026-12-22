@@ -45,6 +45,7 @@ var badInputErrors = []error{
 	model.ErrForeignTranscript,
 	model.ErrNodeCommandOfOther,
 	model.ErrUnknownNodeCommand,
+	model.ErrBadBackendProfile,
 	errBadCommandID,
 	errEmptyMessageID,
 	errEmptySessionID,
@@ -60,9 +61,9 @@ func KindOf(err error) ErrorKind {
 		errors.Is(err, model.ErrCommentResolved), errors.Is(err, model.ErrTaskClosed), errors.Is(err, model.ErrTaskChanged),
 		isTaskSetupError(err):
 		return ErrorConflict
-	case errors.Is(err, model.ErrNodeCommandFinished), errors.Is(err, model.ErrWorklogSyncNotConfigured):
+	case errors.Is(err, model.ErrNodeCommandFinished), errors.Is(err, model.ErrWorklogSyncNotConfigured), errors.Is(err, model.ErrBackendSwitchNotConfigured):
 		return ErrorConflict
-	case errors.Is(err, model.ErrBotmuxCallFailed), errors.Is(err, model.ErrNodeCommandNotRunYet), errors.Is(err, model.ErrWorklogSyncFailed):
+	case errors.Is(err, model.ErrBotmuxCallFailed), errors.Is(err, model.ErrNodeCommandNotRunYet), errors.Is(err, model.ErrWorklogSyncFailed), errors.Is(err, model.ErrBackendSwitchFailed):
 		return ErrorUpstream
 	}
 	for _, target := range badInputErrors {

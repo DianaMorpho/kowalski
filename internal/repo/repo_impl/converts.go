@@ -361,6 +361,7 @@ func Config(data *dal.Config) (*model.Config, error) {
 		NodeListen:          data.NodeListen,
 		WorklogSourceCmd:    data.WorklogSourceCmd,
 		WorklogSyncCmd:      data.WorklogSyncCmd,
+		BackendSwitchCmd:    data.BackendSwitchCmd,
 	}
 	if data.NotesInterval != "" {
 		interval, err := time.ParseDuration(data.NotesInterval)
@@ -409,6 +410,7 @@ func ConfigDO(config *model.Config) *dal.Config {
 		NodeListen:          config.NodeListen,
 		WorklogSourceCmd:    config.WorklogSourceCmd,
 		WorklogSyncCmd:      config.WorklogSyncCmd,
+		BackendSwitchCmd:    config.BackendSwitchCmd,
 	}
 	if config.NotesInterval != 0 {
 		data.NotesInterval = config.NotesInterval.String()

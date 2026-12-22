@@ -73,6 +73,13 @@ type WorklogAPI interface {
 	Sync(ctx context.Context, input *facade.WorklogSyncInput) (*facade.WorklogSyncView, error)
 }
 
+// BackendAPI reports and switches Kowalski's LLM backend profiles; a dashboard without it answers the backend routes
+// with 404.
+type BackendAPI interface {
+	Status(ctx context.Context) (*facade.BackendStatusView, error)
+	Switch(ctx context.Context, input *facade.BackendSwitchInput) (*facade.BackendSwitchResultView, error)
+}
+
 type Facades struct {
 	Directions DirectionAPI
 	Decisions  DecisionAPI
@@ -82,4 +89,5 @@ type Facades struct {
 	Tasks      TaskAPI
 	Usage      UsageAPI
 	Worklog    WorklogAPI
+	Backend    BackendAPI
 }

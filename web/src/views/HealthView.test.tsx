@@ -1,6 +1,6 @@
-import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { Health, RemoteNode } from '../api'
+import type { BackendStatus, BackendSwitchResult, Health, RemoteNode } from '../api'
 import HealthView from './HealthView'
 
 function health(nodes?: RemoteNode[], nodesError?: string): Health {
@@ -32,6 +32,9 @@ const devbox: RemoteNode = {
 }
 
 let answer: Health
+let backendAnswer: BackendStatus | null
+let switchResult: BackendSwitchResult
+let switchedProfile: string | null
 
 async function findNodesCard(): Promise<HTMLElement> {
   return waitFor(() => {
@@ -42,9 +45,29 @@ async function findNodesCard(): Promise<HTMLElement> {
 }
 
 beforeEach(() => {
+  backendAnswer = null
+  switchedProfile = null
+  switchResult = { ok: true, active: 'beta', restarting: false, message: '已切换' }
   vi.stubGlobal(
     'fetch',
-    vi.fn(async () => new Response(JSON.stringify(answer), { status: 200, headers: { 'Content-Type': 'application/json' } })),
+    vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = typeof input === 'string' ? input : input.toString()
+      if (url === '/api/backend') {
+        if (init?.method === 'POST') {
+          const body = JSON.parse(String(init.body || '{}')) as { profile?: string }
+          switchedProfile = body.profile ?? null
+          if (backendAnswer && body.profile) {
+            backendAnswer = { ...backendAnswer, active: body.profile }
+          }
+          return new Response(JSON.stringify(switchResult), { status: 200, headers: { 'Content-Type': 'application/json' } })
+        }
+        if (!backendAnswer) {
+          return new Response(JSON.stringify({ error: 'no such API' }), { status: 404, headers: { 'Content-Type': 'application/json' } })
+        }
+        return new Response(JSON.stringify(backendAnswer), { status: 200, headers: { 'Content-Type': 'application/json' } })
+      }
+      return new Response(JSON.stringify(answer), { status: 200, headers: { 'Content-Type': 'application/json' } })
+    }),
   )
 })
 
@@ -89,5 +112,29 @@ describe('HealthView nodes', () => {
 
     const card = await findNodesCard()
     expect(within(card).getByText('list nodes: database is locked')).toBeTruthy()
+  })
+})
+
+describe('HealthView backend switcher', () => {
+  it('renders backend profiles and posts the selected profile on click', async () => {
+    answer = health([])
+    backendAnswer = {
+      active: 'alpha',
+      daemon: 'cli-a',
+      deputy: 'cli-b',
+      profiles: [
+        { id: 'alpha', label: 'Profile Alpha', description: 'First backend' },
+        { id: 'beta', label: 'Profile Beta', description: 'Second backend' },
+      ],
+    }
+
+    render(<HealthView version={0} />)
+
+    await waitFor(() => expect(screen.getByText('一键切换后端')).toBeTruthy())
+    const switchBtn = screen.getByRole('button', { name: '切换到此' })
+    fireEvent.click(switchBtn)
+
+    await waitFor(() => expect(switchedProfile).toBe('beta'))
+    await waitFor(() => expect(screen.getByText('已切换')).toBeTruthy())
   })
 })

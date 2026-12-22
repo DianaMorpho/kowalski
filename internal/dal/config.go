@@ -39,6 +39,7 @@ type Config struct {
 	NodeListen             string        `json:"node_listen,omitempty"`
 	WorklogSourceCmd       string        `json:"worklog_source_cmd,omitempty"`
 	WorklogSyncCmd         string        `json:"worklog_sync_cmd,omitempty"`
+	BackendSwitchCmd       string        `json:"backend_switch_cmd,omitempty"`
 }
 
 type BotProfile struct {

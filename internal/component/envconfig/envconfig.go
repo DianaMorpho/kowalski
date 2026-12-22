@@ -32,6 +32,7 @@ const (
 	NodeListenVariable             = "KOWALSKI_NODE_LISTEN"
 	WorklogSourceCmdVariable       = "KOWALSKI_WORKLOG_SOURCE_CMD"
 	WorklogSyncCmdVariable         = "KOWALSKI_WORKLOG_SYNC_CMD"
+	BackendSwitchCmdVariable       = "KOWALSKI_BACKEND_SWITCH_CMD"
 )
 
 // Reader reads the config the KOWALSKI_ environment variables set.
@@ -58,6 +59,7 @@ func (r Reader) Read() (*model.Config, error) {
 		NodeListen:         r.get(NodeListenVariable),
 		WorklogSourceCmd:   r.get(WorklogSourceCmdVariable),
 		WorklogSyncCmd:     r.get(WorklogSyncCmdVariable),
+		BackendSwitchCmd:   r.get(BackendSwitchCmdVariable),
 	}
 	if value := r.get(TriageMaxAutoRoundsVariable); value != "" {
 		rounds, err := strconv.Atoi(value)

@@ -75,6 +75,10 @@ func (s *Server) routes() http.Handler {
 		mux.HandleFunc("GET /api/worklog", s.handleWorklog)
 		mux.HandleFunc("POST /api/worklog/sync", s.handleWorklogSync)
 	}
+	if s.api.Backend != nil {
+		mux.HandleFunc("GET /api/backend", s.handleBackendStatus)
+		mux.HandleFunc("POST /api/backend", s.handleBackendSwitch)
+	}
 	mux.HandleFunc("POST "+ReloadTokenPath, s.handleReloadToken)
 	mux.HandleFunc("/", s.handleOther)
 	return s.guard(mux)
@@ -525,6 +529,28 @@ func (s *Server) handleWorklogSync(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	view, err := s.api.Worklog.Sync(r.Context(), &input)
+	if err != nil {
+		writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, view)
+}
+
+func (s *Server) handleBackendStatus(w http.ResponseWriter, r *http.Request) {
+	view, err := s.api.Backend.Status(r.Context())
+	if err != nil {
+		writeError(w, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, view)
+}
+
+func (s *Server) handleBackendSwitch(w http.ResponseWriter, r *http.Request) {
+	var input facade.BackendSwitchInput
+	if !readBody(w, r, &input) {
+		return
+	}
+	view, err := s.api.Backend.Switch(r.Context(), &input)
 	if err != nil {
 		writeError(w, err)
 		return

@@ -2292,3 +2292,63 @@ mark.comment-highlight.draft {
 .sync-dialog .dialog-actions {
   margin-top: 12px;
 }
+
+.backend-pill {
+  border: 1px solid var(--border);
+  font-weight: 500;
+}
+
+.backend-switcher {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.backend-switcher-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.backend-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.backend-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.backend-option.is-active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.backend-option-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.backend-option-label {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.backend-notice {
+  color: var(--green);
+}

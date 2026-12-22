@@ -13,6 +13,7 @@ import (
 
 	"gorm.io/gorm"
 
+	"github.com/DianaMorpho/kowalski/internal/component/backendcmd"
 	"github.com/DianaMorpho/kowalski/internal/component/botmux"
 	"github.com/DianaMorpho/kowalski/internal/component/envconfig"
 	"github.com/DianaMorpho/kowalski/internal/component/eventbus"
@@ -66,6 +67,7 @@ type App struct {
 	UsageFacade           *facade.UsageFacade
 	WorklogFacade         *facade.WorklogFacade
 	NodeFacade            *facade.NodeFacade
+	BackendFacade         *facade.BackendFacade
 
 	db *gorm.DB
 }
@@ -442,6 +444,14 @@ func Open(home string, config *model.Config) (*App, error) {
 	if config.WorklogSyncCmd != "" {
 		worklogService.Syncer = worklogcmd.NewSync(config.WorklogSyncCmd)
 	}
+	var backendFacade *facade.BackendFacade
+	if config.BackendSwitchCmd != "" {
+		backendFacade = &facade.BackendFacade{
+			BackendService: &service_impl.BackendServiceImpl{
+				Switcher: backendcmd.New(config.BackendSwitchCmd),
+			},
+		}
+	}
 	roundRepo := repo_impl.NewRoundRepo()
 	roundService := &service_impl.RoundServiceImpl{
 		MessageSyncService:     messageSyncService,
@@ -486,6 +496,7 @@ func Open(home string, config *model.Config) (*App, error) {
 		UsageFacade:   &facade.UsageFacade{UsageService: usageService},
 		WorklogFacade: &facade.WorklogFacade{WorklogService: worklogService},
 		NodeFacade:    &facade.NodeFacade{NodeService: nodeService},
+		BackendFacade: backendFacade,
 		db:            db,
 	}, nil
 }

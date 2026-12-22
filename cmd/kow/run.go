@@ -136,6 +136,7 @@ func startDashboard(printer *roundPrinter, a *app.App, home string, port int) fu
 		Tasks:      a.TaskFacade,
 		Usage:      a.UsageFacade,
 		Worklog:    a.WorklogFacade,
+		Backend:    a.BackendFacade,
 	}, store)
 	if err != nil {
 		printer.printError(fmt.Errorf("dashboard: %w", err))

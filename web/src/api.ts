@@ -517,6 +517,27 @@ export interface RemoteNode {
   botNames: string[]
 }
 
+export interface BackendProfile {
+  id: string
+  label: string
+  description?: string
+}
+
+export interface BackendStatus {
+  active: string
+  daemon?: string
+  deputy?: string
+  note?: string
+  profiles: BackendProfile[]
+}
+
+export interface BackendSwitchResult {
+  ok: boolean
+  active: string
+  restarting: boolean
+  message?: string
+}
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -568,6 +589,8 @@ function worklogSearch(query: WorklogQuery): URLSearchParams {
 
 export const api = {
   health: () => request<Health>('GET', '/api/health'),
+  backend: () => request<BackendStatus>('GET', '/api/backend'),
+  switchBackend: (profile: string) => request<BackendSwitchResult>('POST', '/api/backend', { profile }),
   queue: (params: { status: StatusFilter; direction?: string; unassigned?: boolean; q?: string }) => {
     const query = new URLSearchParams({ status: params.status })
     if (params.direction) query.set('direction', params.direction)

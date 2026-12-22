@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { api, setUnauthorizedHandler, type QueueItem } from './api'
+import { api, setUnauthorizedHandler, type BackendStatus, type QueueItem } from './api'
 import MessageDrawer, { type DrawerTarget } from './components/MessageDrawer'
 import { notifyLabels, showUrgentNotification, useDesktopNotify } from './desktopNotify'
 import { useEventStream, type DashboardEvent, type StreamState } from './events'
@@ -61,6 +61,7 @@ export default function App() {
   const [urgent, setUrgent] = useState<QueueItem[]>([])
   const [drawer, setDrawer] = useState<DrawerTarget | null>(null)
   const [bannerHidden, setBannerHidden] = useState(false)
+  const [backend, setBackend] = useState<BackendStatus | null>(null)
 
   useEffect(() => setUnauthorizedHandler(() => setLoggedOut(true)), [])
 
@@ -116,6 +117,19 @@ export default function App() {
       .catch(() => {})
   }, [versions.queue])
 
+  const refreshBackend = useCallback(() => {
+    api
+      .backend()
+      .then((data) => {
+        if (data && Array.isArray(data.profiles)) setBackend(data)
+      })
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    refreshBackend()
+  }, [versions.health, refreshBackend])
+
   const openMessages = useCallback((target: DrawerTarget) => setDrawer(target), [])
   const closeDrawer = useCallback(() => setDrawer(null), [])
 
@@ -150,6 +164,15 @@ export default function App() {
           ))}
         </nav>
         <span className="spacer" />
+        {backend && (
+          <button
+            className="btn ghost small backend-pill"
+            onClick={() => navigate({ view: 'health' })}
+            title="点击前往系统健康切换 LLM 后端"
+          >
+            LLM: {backend.profiles.find((p) => p.id === backend.active)?.label ?? backend.active}
+          </button>
+        )}
         <span className={`stream stream-${stream}`} title="Server-Sent Events">
           <span className="dot" />
           {streamLabels[stream]}
@@ -190,7 +213,7 @@ export default function App() {
         {route.view === 'sessions' && <SessionsView version={versions.sessions} onOpenMessages={openMessages} />}
         {route.view === 'usage' && <UsageView version={versions.usage} onOpenMessages={openMessages} />}
         {route.view === 'worklog' && <WorklogView version={versions.worklog} onOpenMessages={openMessages} />}
-        {route.view === 'health' && <HealthView version={versions.health} />}
+        {route.view === 'health' && <HealthView version={versions.health} onBackendChanged={refreshBackend} />}
       </main>
       <MessageDrawer target={drawer} onClose={closeDrawer} />
     </div>

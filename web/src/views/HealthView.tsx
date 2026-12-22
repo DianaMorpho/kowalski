@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { api, type Health, type RemoteNode, type RoundStatus } from '../api'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ApiError, api, type BackendStatus, type Health, type RemoteNode, type RoundStatus } from '../api'
 import { formatAgo, formatDuration, formatTime, shortPath } from '../format'
 
 const stepLabels: Record<string, string> = {
@@ -12,22 +12,126 @@ const stepLabels: Record<string, string> = {
   'update-notes': '信息同步',
 }
 
-export default function HealthView({ version }: { version: number }) {
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms))
+}
+
+export default function HealthView({ version, onBackendChanged }: { version: number; onBackendChanged?: () => void }) {
   const [health, setHealth] = useState<Health | null>(null)
   const [error, setError] = useState('')
+  const [backend, setBackend] = useState<BackendStatus | null>(null)
+  const [backendError, setBackendError] = useState('')
+  const [switchingTo, setSwitchingTo] = useState<string | null>(null)
+  const [switchNotice, setSwitchNotice] = useState('')
+  const mounted = useRef(true)
 
   useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
+
+  const loadAll = useCallback(() => {
     api
       .health()
       .then((data) => {
+        if (!mounted.current) return
         setHealth(data)
         setError('')
       })
-      .catch((err: Error) => setError(err.message))
-  }, [version])
+      .catch((err: Error) => {
+        if (!mounted.current) return
+        setError(err.message)
+      })
+    api
+      .backend()
+      .then((data) => {
+        if (!mounted.current) return
+        if (data && Array.isArray(data.profiles)) {
+          setBackend(data)
+          setBackendError('')
+        }
+      })
+      .catch((err: unknown) => {
+        if (!mounted.current) return
+        if (err instanceof ApiError && err.status === 404) {
+          setBackend(null)
+          setBackendError('')
+          return
+        }
+        setBackendError(err instanceof Error ? err.message : String(err))
+      })
+  }, [])
+
+  useEffect(() => {
+    loadAll()
+  }, [version, loadAll])
+
+  const handleSwitch = useCallback(
+    async (profileId: string) => {
+      if (switchingTo) return
+      const target = backend?.profiles.find((p) => p.id === profileId)
+      const label = target?.label ?? profileId
+      const oldPid = health?.pid
+      setSwitchingTo(profileId)
+      setBackendError('')
+      setSwitchNotice(`正在切换到「${label}」…`)
+      try {
+        const result = await api.switchBackend(profileId)
+        if (!mounted.current) return
+        if (!result.ok) {
+          setBackendError(result.message || '切换失败')
+          setSwitchNotice('')
+          setSwitchingTo(null)
+          return
+        }
+        if (result.restarting) {
+          setSwitchNotice(result.message || `已切换到「${label}」，等待 Kowalski 重启…`)
+          await sleep(600)
+          for (let attempt = 0; attempt < 25; attempt++) {
+            if (!mounted.current) return
+            try {
+              const [nextHealth, nextBackend] = await Promise.all([api.health(), api.backend()])
+              if (!mounted.current) return
+              if (nextHealth.pid !== oldPid || nextBackend.active === profileId) {
+                setHealth(nextHealth)
+                setBackend(nextBackend)
+                setSwitchNotice(`已切换到「${label}」并完成重启。`)
+                setSwitchingTo(null)
+                onBackendChanged?.()
+                return
+              }
+            } catch {
+              // kow run is mid-restart; keep polling briefly
+            }
+            await sleep(600)
+          }
+          if (!mounted.current) return
+          setSwitchNotice(`切换命令已执行，请稍后刷新确认「${label}」状态。`)
+          loadAll()
+          onBackendChanged?.()
+        } else {
+          setSwitchNotice(result.message || `已切换到「${label}」。`)
+          loadAll()
+          onBackendChanged?.()
+        }
+      } catch (err: unknown) {
+        if (!mounted.current) return
+        setBackendError(err instanceof Error ? err.message : String(err))
+        setSwitchNotice('')
+      } finally {
+        if (mounted.current) setSwitchingTo(null)
+      }
+    },
+    [backend, health?.pid, loadAll, onBackendChanged, switchingTo],
+  )
 
   if (error) return <div className="page"><div className="notice error">{error}</div></div>
   if (!health) return <div className="page muted pad">加载中…</div>
+
+  const activeProfile = backend?.profiles.find((p) => p.id === backend.active)
+
   return (
     <div className="page">
       <div className="grid">
@@ -72,13 +176,32 @@ export default function HealthView({ version }: { version: number }) {
         {((health.nodes?.length ?? 0) > 0 || health.nodesError) && <NodesCard nodes={health.nodes ?? []} error={health.nodesError} />}
         <RoundCard title="快循环（决策队列）" round={health.decisionRound} empty="还没有跑完一轮" />
         <RoundCard title="慢循环（自动归类 + 信息同步）" round={health.notesRound} empty={`每 ${formatDuration(health.notesIntervalSeconds)}一轮，启动后还没跑过`} />
-        <section className="card pad">
-          <h2>LLM</h2>
+        <section className="card pad llm-card">
+          <h2>
+            LLM
+            {backend && (
+              <span className="badge accent" style={{ marginLeft: 8 }}>
+                {activeProfile?.label ?? backend.active}
+              </span>
+            )}
+          </h2>
           <dl className="facts">
             <dt>Provider</dt>
             <dd className="mono">{health.llm.cli}</dd>
             <dt>模型</dt>
             <dd className="mono">{health.llm.model || '（CLI 默认）'}</dd>
+            {backend?.daemon && (
+              <>
+                <dt>Daemon</dt>
+                <dd className="mono">{backend.daemon}</dd>
+              </>
+            )}
+            {backend?.deputy && (
+              <>
+                <dt>Deputy Bot</dt>
+                <dd className="mono">{backend.deputy}</dd>
+              </>
+            )}
             {health.llm.baseUrl && (
               <>
                 <dt>Endpoint</dt>
@@ -95,6 +218,39 @@ export default function HealthView({ version }: { version: number }) {
               </>
             )}
           </dl>
+          {backend && backend.profiles.length > 0 && (
+            <div className="backend-switcher">
+              <div className="backend-switcher-title">一键切换后端</div>
+              <div className="backend-options">
+                {backend.profiles.map((profile) => {
+                  const isActive = profile.id === backend.active
+                  const isBusy = switchingTo !== null
+                  return (
+                    <div key={profile.id} className={`backend-option ${isActive ? 'is-active' : ''}`}>
+                      <div className="backend-option-info">
+                        <div className="backend-option-label">
+                          {profile.label}
+                          {isActive && <span className="badge green">当前</span>}
+                        </div>
+                        {profile.description && <div className="muted small">{profile.description}</div>}
+                      </div>
+                      <button
+                        className={`btn small ${isActive ? 'ghost' : 'primary'}`}
+                        disabled={isActive || isBusy}
+                        onClick={() => handleSwitch(profile.id)}
+                      >
+                        {switchingTo === profile.id ? '切换中…' : isActive ? '使用中' : '切换到此'}
+                      </button>
+                    </div>
+                  )
+                })}
+              </div>
+              {switchNotice && <div className="backend-notice small">{switchNotice}</div>}
+              {backendError && <div className="error-text small">{backendError}</div>}
+              {backend.note && <div className="muted small">{backend.note}</div>}
+            </div>
+          )}
+          {!backend && backendError && <div className="error-text small" style={{ marginTop: 8 }}>{backendError}</div>}
         </section>
         <section className="card pad">
           <h2>方向笔记</h2>
@@ -178,7 +334,6 @@ function RoundCard({ title, round, empty }: { title: string; round: RoundStatus 
               </li>
             ))}
           </ul>
-          <div className="mono small muted summary-line">{round.summary}</div>
         </>
       )}
     </section>

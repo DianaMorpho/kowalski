@@ -26,6 +26,7 @@ See [docs/architecture.md](docs/architecture.md) for full package layout and [do
   - `message_link_cmd` — resolve chat message IDs to deep links
   - `worklog_source_cmd` — override effort estimates from external trackers
   - `worklog_sync_cmd` — preview/apply worklog sync to external boards
+  - `backend_switch_cmd` — report/switch LLM backend profiles from the dashboard
   - `llm_bin` — point an LLM CLI backend at a custom executable/wrapper
 - **Strict Go DDD layering**:
   - `cmd/kow/` and `internal/dashboard/` (HTTP/SSE handlers) call **`internal/facade/` only** — never bypass directly to `internal/dal/` or `internal/component/`.
